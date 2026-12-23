@@ -3,6 +3,7 @@ import { abmelden, anmelden, db, ladeProfil, ladeProjekte, type Profil } from '.
 import { Benutzer, Konto } from './Benutzer.tsx'
 import { Bericht } from './BerichtAnsicht.tsx'
 import { ProjektAnsicht, ProjektDialog, ProjektListe } from './Projekte.tsx'
+import logo from './logo.png'
 import { Fehler, Feld, useAktion, useDaten } from './ui.tsx'
 
 function useRoute() {
@@ -51,6 +52,7 @@ function Login({ hinweis }: { hinweis: string }) {
           starte(() => anmelden(name, passwort))
         }}
       >
+        <img src={logo} alt="VC Haus &amp; Garten Design" width={554} height={296} />
         <h1>Baustellendoku</h1>
         <Feld titel="Benutzer">
           <input value={name} onChange={(e) => setName(e.target.value)} autoComplete="username" autoCapitalize="none" autoCorrect="off" spellCheck={false} required />
@@ -103,7 +105,10 @@ function Rahmen({ ich }: { ich: Profil }) {
   return (
     <>
       <header className="kopf">
-        <a href="#/" className="marke">Baustellendoku</a>
+        <a href="#/" className="marke" aria-label="Baustellendoku, Startseite">
+          <img src={logo} alt="" width={554} height={296} />
+          <span>Baustellendoku</span>
+        </a>
         <nav>
           {ich.ist_admin && <a href="#/benutzer" aria-current={bereich === 'benutzer' ? 'page' : undefined}>Benutzer</a>}
           <a href="#/konto" aria-current={bereich === 'konto' ? 'page' : undefined}>Konto</a>
