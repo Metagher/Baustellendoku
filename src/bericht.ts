@@ -1,5 +1,6 @@
 import type { Content, TableCell, TDocumentDefinitions } from 'pdfmake/interfaces'
 import type { Eintrag, Projekt } from './api.ts'
+import logo from './logo-bericht.png?inline'
 import { datumDe, isoDatum, minuten, stunden, uhrzeit, wochentag } from './zeit.ts'
 
 export type BerichtOptionen = { von: string; bis: string; ohneStunden: Set<string>; mitMitarbeiter: boolean }
@@ -32,7 +33,7 @@ export function berichtDefinition(p: Projekt, eintraege: Eintrag[], o: BerichtOp
 
   const angaben: Content[] = []
   const angabe = (titel: string, wert: string) =>
-    wert && angaben.push({ columns: [{ text: titel, width: 68, color: '#5b6a70' }, { text: wert, width: '*' }], margin: [0, 0, 0, 3] })
+    wert && angaben.push({ columns: [{ text: titel, width: 68, color: '#63665f' }, { text: wert, width: '*' }], margin: [0, 0, 0, 3] })
   angabe('Kunde', p.kunde)
   angabe('Adresse', p.adresse)
   angabe('Zeitraum', `${datumDe(o.von)} bis ${datumDe(o.bis)}`)
@@ -41,19 +42,28 @@ export function berichtDefinition(p: Projekt, eintraege: Eintrag[], o: BerichtOp
     pageSize: 'A4',
     pageMargins: [48, 48, 48, 54],
     info: { title: `Arbeitsbericht ${p.name}` },
-    defaultStyle: { fontSize: 10, lineHeight: 1.15, color: '#1f2d33' },
-    styles: { kopf: { bold: true, fontSize: 9, color: '#5b6a70' } },
+    defaultStyle: { fontSize: 10, lineHeight: 1.15, color: '#2b2c2e' },
+    styles: { kopf: { bold: true, fontSize: 9, color: '#63665f' } },
     content: [
-      { text: 'Arbeitsbericht', fontSize: 10, color: '#5b6a70' },
-      { text: p.name, fontSize: 19, bold: true, margin: [0, 2, 0, 12] },
+      {
+        columns: [
+          [
+            { text: 'Arbeitsbericht', fontSize: 10, color: '#63665f' },
+            { text: p.name, fontSize: 19, bold: true, margin: [0, 2, 0, 0] },
+          ],
+          { image: logo, width: 110 },
+        ],
+        columnGap: 20,
+        margin: [0, 0, 0, 12],
+      },
       ...angaben,
       {
         margin: [0, 14, 0, 0],
         table: { headerRows: 1, widths: breiten, body: zeilen },
         layout: {
-          hLineWidth: (i) => (i === 0 ? 0 : i === 1 ? 1 : 0.5),
+          hLineWidth: (i) => (i === 0 ? 0 : i === 1 ? 1.5 : 0.5),
           vLineWidth: () => 0,
-          hLineColor: (i) => (i === 1 ? '#1f2d33' : '#d3dadc'),
+          hLineColor: (i) => (i === 1 ? '#75c400' : '#d8dbd4'),
           paddingLeft: (i) => (i === 0 ? 0 : 6),
           paddingRight: (i, n) => (i === (n.table.widths?.length ?? 0) - 1 ? 0 : 6),
           paddingTop: () => 6,
@@ -67,7 +77,7 @@ export function berichtDefinition(p: Projekt, eintraege: Eintrag[], o: BerichtOp
     footer: (seite, seiten) => ({
       margin: [48, 16, 48, 0],
       fontSize: 8,
-      color: '#5b6a70',
+      color: '#63665f',
       columns: [`Erstellt am ${datumDe(isoDatum())}`, { text: `Seite ${seite} von ${seiten}`, alignment: 'right' }],
     }),
   }
