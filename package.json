@@ -1,0 +1,35 @@
+{
+  "name": "baustellendoku",
+  "version": "1.0.0",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc --noEmit && vite build",
+    "preview": "vite preview",
+    "test": "node --test src/zeit.test.ts"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Metagher/Baustellendoku.git"
+  },
+  "bugs": {
+    "url": "https://github.com/Metagher/Baustellendoku/issues"
+  },
+  "homepage": "https://github.com/Metagher/Baustellendoku#readme",
+  "dependencies": {
+    "@supabase/supabase-js": "^2.121.0",
+    "pdfmake": "^0.3.16",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.12",
+    "@types/pdfmake": "^0.3.6",
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
+    "@vitejs/plugin-react": "^6.4.0",
+    "typescript": "^7.1.2",
+    "vite": "^8.4.5"
+  },
+  "private": true,
+  "type": "module"
+}
