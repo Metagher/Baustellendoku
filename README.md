@@ -8,6 +8,7 @@ Web App für Handy, iPad und Laptop: Arbeitsbesuche je Projekt dokumentieren und
 * Projekte mit Kunde und Adresse, archivierbar.
 * Einträge mit Datum, Beginn, Ende und Inhalt. Je Eintrag lassen sich die Stunden für den Bericht ausblenden.
 * PDF Bericht je Projekt und Zeitraum, reine Aufstellung ohne Unterschrift. Bei ausgeblendeten Stunden entfallen auch die Uhrzeiten, die Summe enthält nur die sichtbaren Stunden.
+* Sicherung als Excel Datei (Blätter „Einträge“ und „Projekte“), die sich mit Vorschau wieder einlesen lässt. Das Einlesen ergänzt fehlende Datensätze und setzt abweichende auf Wunsch zurück, gelöscht wird nichts. Benutzer und Passwörter sind nicht enthalten.
 
 ## Rechte
 
@@ -16,6 +17,7 @@ Web App für Handy, iPad und Laptop: Arbeitsbesuche je Projekt dokumentieren und
 | Alle Projekte und Einträge sehen, Projekte anlegen und bearbeiten | ja | ja |
 | Eigene Einträge ändern und löschen | ja | ja |
 | Fremde Einträge ändern und löschen, leere Projekte löschen | nein | ja |
+| Sicherung erstellen und einlesen, damit auch fremde Einträge zurücksetzen | ja | ja |
 | Benutzer verwalten | nein | ja |
 
 Durchgesetzt wird das in der Datenbank (Row Level Security, siehe `supabase/migrations`). Der Schlüssel in `src/api.ts` ist der öffentliche Publishable Key. Passwörter und Geheimnisse gehören nicht in dieses Repository.
@@ -33,4 +35,4 @@ npm ci
 npm run dev
 ```
 
-`npm test` prüft die Zeitberechnung, `npm run build` erzeugt `dist/`. Die Edge Function `supabase/functions/benutzer` läuft mit `verify_jwt` und prüft zusätzlich das Adminrecht.
+`npm test` prüft Zeitberechnung und Sicherung, `npm run build` erzeugt `dist/`. Die Edge Function `supabase/functions/benutzer` läuft mit `verify_jwt` und prüft zusätzlich das Adminrecht.

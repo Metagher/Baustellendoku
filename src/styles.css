@@ -38,7 +38,7 @@ textarea { resize: vertical; display: block; }
 .marke { font-weight: 700; gap: 14px; }
 .marke img { height: 46px; width: auto; display: block; }
 @media (max-width: 480px) { .marke span { display: none; } }
-nav { display: flex; gap: 20px; }
+nav { display: flex; gap: clamp(12px, 4vw, 20px); }
 nav a[aria-current] { box-shadow: inset 0 -3px var(--signal); }
 
 .spalten aside, .spalten main { padding: 20px 16px calc(32px + env(safe-area-inset-bottom)); min-width: 0; }
@@ -104,3 +104,12 @@ dialog::backdrop { background: rgb(0 0 0 / .65); }
 .login > * { width: min(360px, 100%); }
 .login img { width: 220px; height: auto; margin: 0 auto 8px; display: block; }
 .login h1 { margin-bottom: 8px; text-align: center; }
+
+.abschnitt { margin-top: 20px; }
+input[type='file']::file-selector-button { font: inherit; border: 0; background: none; color: var(--signal); padding: 0 10px 0 0; }
+.vergleich { border-collapse: collapse; max-width: 560px; font-variant-numeric: tabular-nums; }
+.vergleich th, .vergleich td { padding: 8px 0 8px 16px; text-align: right; border-bottom: 1px solid var(--linie); }
+.vergleich thead th { white-space: nowrap; }
+.vergleich th:first-child { padding-left: 0; text-align: left; font-weight: 400; }
+details li { color: var(--leise); }
+summary { cursor: pointer; padding: 8px 0; }

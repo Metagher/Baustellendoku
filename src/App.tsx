@@ -4,6 +4,7 @@ import { Benutzer, Konto } from './Benutzer.tsx'
 import { Bericht } from './BerichtAnsicht.tsx'
 import { ProjektAnsicht, ProjektDialog, ProjektListe } from './Projekte.tsx'
 import logo from './logo.png'
+import { Sicherung } from './SicherungAnsicht.tsx'
 import { Fehler, Feld, useAktion, useDaten } from './ui.tsx'
 
 function useRoute() {
@@ -95,6 +96,7 @@ function Rahmen({ ich }: { ich: Profil }) {
 
   let inhalt
   if (bereich === 'benutzer' && ich.ist_admin) inhalt = <Benutzer ich={ich} />
+  else if (bereich === 'sicherung') inhalt = <Sicherung eingelesen={projekte.neu} />
   else if (bereich === 'konto') inhalt = <Konto ich={ich} />
   else if (projekt && unter === 'bericht') inhalt = <Bericht key={projekt.id} projekt={projekt} />
   else if (projekt) inhalt = <ProjektAnsicht key={projekt.id} projekt={projekt} ich={ich} geaendert={projekte.neu} />
@@ -111,6 +113,7 @@ function Rahmen({ ich }: { ich: Profil }) {
         </a>
         <nav>
           {ich.ist_admin && <a href="#/benutzer" aria-current={bereich === 'benutzer' ? 'page' : undefined}>Benutzer</a>}
+          <a href="#/sicherung" aria-current={bereich === 'sicherung' ? 'page' : undefined}>Sicherung</a>
           <a href="#/konto" aria-current={bereich === 'konto' ? 'page' : undefined}>Konto</a>
         </nav>
       </header>

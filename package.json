@@ -5,7 +5,7 @@
     "dev": "vite",
     "build": "tsc --noEmit && vite build",
     "preview": "vite preview",
-    "test": "node --test src/zeit.test.ts"
+    "test": "node --test src/*.test.ts"
   },
   "repository": {
     "type": "git",
@@ -19,7 +19,9 @@
     "@supabase/supabase-js": "^2.121.0",
     "pdfmake": "^0.3.16",
     "react": "^19.3.1",
-    "react-dom": "^19.3.1"
+    "react-dom": "^19.3.1",
+    "read-excel-file": "^9.3.32",
+    "write-excel-file": "^4.1.23"
   },
   "devDependencies": {
     "@types/node": "^26.6.12",
