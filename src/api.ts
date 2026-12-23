@@ -25,7 +25,7 @@ function pruefe<T>({ data, error }: Antwort<T>): T {
     console.error(error)
     if (error.code === '23503') throw new Error('Das Projekt enthält noch Einträge und kann nicht gelöscht werden.')
     if (error.code === 'P0001' && error.message.startsWith('Unbekannte Benutzer'))
-      throw new Error(`${error.message}. Bitte zuerst unter „Benutzer“ anlegen.`)
+      throw new Error(`${error.message}. Ein Administrator muss sie zuerst anlegen.`)
     if (error.code === '42501') throw new Error('Dafür fehlt die Berechtigung.')
     if (/fetch|network|load failed/i.test(error.message)) throw new Error('Keine Verbindung zum Server. Bitte erneut versuchen.')
     throw new Error('Das hat nicht funktioniert. Bitte erneut versuchen.')

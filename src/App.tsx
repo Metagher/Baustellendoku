@@ -96,7 +96,7 @@ function Rahmen({ ich }: { ich: Profil }) {
 
   let inhalt
   if (bereich === 'benutzer' && ich.ist_admin) inhalt = <Benutzer ich={ich} />
-  else if (bereich === 'sicherung' && ich.ist_admin) inhalt = <Sicherung eingelesen={projekte.neu} />
+  else if (bereich === 'sicherung') inhalt = <Sicherung eingelesen={projekte.neu} />
   else if (bereich === 'konto') inhalt = <Konto ich={ich} />
   else if (projekt && unter === 'bericht') inhalt = <Bericht key={projekt.id} projekt={projekt} />
   else if (projekt) inhalt = <ProjektAnsicht key={projekt.id} projekt={projekt} ich={ich} geaendert={projekte.neu} />
@@ -113,7 +113,7 @@ function Rahmen({ ich }: { ich: Profil }) {
         </a>
         <nav>
           {ich.ist_admin && <a href="#/benutzer" aria-current={bereich === 'benutzer' ? 'page' : undefined}>Benutzer</a>}
-          {ich.ist_admin && <a href="#/sicherung" aria-current={bereich === 'sicherung' ? 'page' : undefined}>Sicherung</a>}
+          <a href="#/sicherung" aria-current={bereich === 'sicherung' ? 'page' : undefined}>Sicherung</a>
           <a href="#/konto" aria-current={bereich === 'konto' ? 'page' : undefined}>Konto</a>
         </nav>
       </header>

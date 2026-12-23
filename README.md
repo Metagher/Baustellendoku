@@ -17,7 +17,8 @@ Web App für Handy, iPad und Laptop: Arbeitsbesuche je Projekt dokumentieren und
 | Alle Projekte und Einträge sehen, Projekte anlegen und bearbeiten | ja | ja |
 | Eigene Einträge ändern und löschen | ja | ja |
 | Fremde Einträge ändern und löschen, leere Projekte löschen | nein | ja |
-| Benutzer verwalten, Sicherung erstellen und einlesen | nein | ja |
+| Sicherung erstellen und einlesen, damit auch fremde Einträge zurücksetzen | ja | ja |
+| Benutzer verwalten | nein | ja |
 
 Durchgesetzt wird das in der Datenbank (Row Level Security, siehe `supabase/migrations`). Der Schlüssel in `src/api.ts` ist der öffentliche Publishable Key. Passwörter und Geheimnisse gehören nicht in dieses Repository.
 

@@ -95,7 +95,7 @@ export function blaetter(stand: Stand, namen: Map<string, string>, erstellt: str
         [{ value: 'Sicherung der Baustellendoku', fontWeight: 'bold' as const, fontFamily: 'Calibri', fontSize: 14 }],
         ...[
           `Erstellt am ${erstellt}, ${stand.projekte.length} Projekte, ${stand.eintraege.length} Einträge.`,
-          'Einlesen in der App als Administrator unter „Sicherung“.',
+          'Einlesen in der App unter „Sicherung“.',
           'Die grauen Spalten mit den IDs verbinden die Zeilen mit der App. Bitte nicht ändern oder löschen.',
           'Beim Einlesen werden die Spalten Tag, Stunden und Mitarbeiter sowie der Projektname bei den Einträgen nicht ausgewertet. Sie dienen nur der Lesbarkeit.',
           'Benutzer und Passwörter sind nicht enthalten.',
