@@ -1,4 +1,5 @@
 import { createClient, FunctionsHttpError } from '@supabase/supabase-js'
+import type { Stand } from './sicherung.ts'
 
 // Der Publishable Key ist öffentlich. Den Schutz der Daten übernehmen die RLS Regeln der Datenbank.
 export const db = createClient(
@@ -15,7 +16,7 @@ export type EintragDaten = {
   inhalt: string
   stunden_ausblenden: boolean
 }
-export type Eintrag = EintragDaten & { id: string; projekt_id: string; benutzer_id: string; profile: { anzeigename: string } }
+export type Eintrag = EintragDaten & { id: string; projekt_id: string; benutzer_id: string; profile: { anzeigename: string; benutzername: string } }
 
 type Antwort<T> = { data: T | null; error: { message: string; code?: string } | null }
 
@@ -23,6 +24,8 @@ function pruefe<T>({ data, error }: Antwort<T>): T {
   if (error) {
     console.error(error)
     if (error.code === '23503') throw new Error('Das Projekt enthält noch Einträge und kann nicht gelöscht werden.')
+    if (error.code === 'P0001' && error.message.startsWith('Unbekannte Benutzer'))
+      throw new Error(`${error.message}. Bitte zuerst unter „Benutzer“ anlegen.`)
     if (error.code === '42501') throw new Error('Dafür fehlt die Berechtigung.')
     if (/fetch|network|load failed/i.test(error.message)) throw new Error('Keine Verbindung zum Server. Bitte erneut versuchen.')
     throw new Error('Das hat nicht funktioniert. Bitte erneut versuchen.')
@@ -80,11 +83,12 @@ export async function speichereProjekt(id: string | null, p: Omit<Projekt, 'id'>
 export const loescheProjekt = async (id: string) =>
   getroffen(pruefe(await db.from('projekte').delete().eq('id', id).select('id')))
 
-export async function ladeEintraege(projektId: string, von?: string, bis?: string): Promise<Eintrag[]> {
+export async function ladeEintraege(projektId?: string, von?: string, bis?: string): Promise<Eintrag[]> {
   const alle: Eintrag[] = []
   const seite = 1000 // Obergrenze je Abfrage
   for (;;) {
-    let q = db.from('eintraege').select('*, profile(anzeigename)').eq('projekt_id', projektId)
+    let q = db.from('eintraege').select('*, profile(anzeigename, benutzername)')
+    if (projektId) q = q.eq('projekt_id', projektId)
     if (von) q = q.gte('datum', von)
     if (bis) q = q.lte('datum', bis)
     const teil = pruefe(
@@ -103,3 +107,8 @@ export async function speichereEintrag(id: string | null, projektId: string, e: 
 }
 export const loescheEintrag = async (id: string) =>
   getroffen(pruefe(await db.from('eintraege').delete().eq('id', id).select('id')))
+
+export const sicherungEinlesen = async (s: Stand, ueberschreiben: boolean) =>
+  pruefe(
+    await db.rpc('sicherung_einlesen', { p_projekte: s.projekte, p_eintraege: s.eintraege, p_ueberschreiben: ueberschreiben }),
+  )

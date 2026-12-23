@@ -99,3 +99,21 @@ export function Dialog(p: {
     </dialog>
   )
 }
+
+/** Speichern und, wo das Gerät es anbietet, Teilen einer fertigen Datei. */
+export function DateiAusgabe({ datei, name }: { datei: File; name: string }) {
+  const [url, setUrl] = useState('')
+  useEffect(() => {
+    const u = URL.createObjectURL(datei)
+    setUrl(u)
+    return () => URL.revokeObjectURL(u)
+  }, [datei])
+  return (
+    <>
+      {url && <a className="knopf haupt" href={url} download={datei.name}>{name} speichern</a>}
+      {navigator.canShare?.({ files: [datei] }) && (
+        <button onClick={() => navigator.share({ files: [datei] }).catch(() => {})}>{name} teilen</button>
+      )}
+    </>
+  )
+}

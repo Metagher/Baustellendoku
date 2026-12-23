@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react'
 import { ladeEintraege, type Projekt } from './api.ts'
 import { berichtPdf } from './bericht.ts'
-import { Fehler, Feld, Haken, useAktion, useDaten } from './ui.tsx'
+import { DateiAusgabe, Fehler, Feld, Haken, useAktion, useDaten } from './ui.tsx'
 import { datumDe, isoDatum, minuten, monat, stunden, uhrzeit, wochentag } from './zeit.ts'
 
 export function Bericht({ projekt }: { projekt: Projekt }) {
@@ -9,7 +9,7 @@ export function Bericht({ projekt }: { projekt: Projekt }) {
   const [mitMitarbeiter, setMitMitarbeiter] = useState(false)
   // Abweichungen von der Einstellung am Eintrag, gelten nur für diesen Bericht.
   const [abweichend, setAbweichend] = useState<Record<string, boolean>>({})
-  const [pdf, setPdf] = useState<{ datei: File; url: string } | null>(null)
+  const [pdf, setPdf] = useState<File | null>(null)
   const aktion = useAktion()
 
   const gueltig = !!von && !!bis && von <= bis
@@ -19,12 +19,8 @@ export function Bericht({ projekt }: { projekt: Projekt }) {
 
   // Ein fertiges PDF passt nach jeder Änderung nicht mehr zur Auswahl.
   useEffect(() => setPdf(null), [von, bis, mitMitarbeiter, abweichend, daten, projekt])
-  useEffect(() => () => {
-    if (pdf) URL.revokeObjectURL(pdf.url)
-  }, [pdf])
 
   const alle = (sichtbar: boolean) => setAbweichend(Object.fromEntries(daten!.map((e) => [e.id, !sichtbar])))
-  const teilbar = !!pdf && !!navigator.canShare?.({ files: [pdf.datei] })
 
   return (
     <>
@@ -86,19 +82,15 @@ export function Bericht({ projekt }: { projekt: Projekt }) {
                 className="haupt"
                 disabled={aktion.laeuft}
                 onClick={() =>
-                  aktion.starte(async () => {
-                    const datei = await berichtPdf(projekt, daten, { von, bis, ohneStunden: ohne, mitMitarbeiter })
-                    setPdf({ datei, url: URL.createObjectURL(datei) })
-                  })
+                  aktion.starte(async () =>
+                    setPdf(await berichtPdf(projekt, daten, { von, bis, ohneStunden: ohne, mitMitarbeiter })),
+                  )
                 }
               >
                 {aktion.laeuft ? 'Erstellt …' : 'PDF erstellen'}
               </button>
             )}
-            {pdf && <a className="knopf haupt" href={pdf.url} download={pdf.datei.name}>PDF speichern</a>}
-            {pdf && teilbar && (
-              <button onClick={() => navigator.share({ files: [pdf.datei] }).catch(() => {})}>PDF teilen</button>
-            )}
+            {pdf && <DateiAusgabe datei={pdf} name="PDF" />}
           </div>
           {pdf && <p className="unter" role="status">Das PDF vom {datumDe(isoDatum())} ist fertig.</p>}
         </>
